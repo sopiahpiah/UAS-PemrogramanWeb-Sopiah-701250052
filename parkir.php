@@ -42,4 +42,3 @@ class parkir
         return $this->kapasitas - count($this->daftar);
     }
 }	
-}
