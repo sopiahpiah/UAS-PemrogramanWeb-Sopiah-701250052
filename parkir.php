@@ -31,6 +31,38 @@ class parkir
         $this->daftar[] = new kendaraan($plat, $jenis, $jamMasuk);
         return "Kendaraan $plat berhasil masuk.";
     }
+    public function keluarKendaraan($plat, $jamKeluar)
+    {
+        foreach ($this->daftar as $i => $kendaraan) {
+            if ($kendaraan->getPlat() == $plat) {
+                $jamMasuk = $kendaraan->getJamMasuk();
+
+                if (!is_numeric($jamKeluar) || $jamKeluar < $jamMasuk || $jamKeluar > 23) {
+                    return "Jam keluar harus $jamMasuk sampai 23.";
+                }
+
+                switch ($kendaraan->getJenis()) {
+                    case 'SUV':
+                        $tarif = 4000;
+                        break;
+                    case 'Pickup':
+                        $tarif = 5000;
+                        break;
+                    default:
+                        $tarif = 3000;
+                }
+
+                $lama = max(1, (int) $jamKeluar - $jamMasuk);
+                $biaya = $lama * $tarif;
+                array_splice($this->daftar, $i, 1);
+
+                return "$plat keluar. Lama $lama jam, biaya Rp " . number_format($biaya, 0, ',', '.');
+            }
+        }
+
+        return "Kendaraan tidak ditemukan.";
+    }
+
 
     public function getDaftar()
     {

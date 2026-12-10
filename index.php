@@ -11,6 +11,9 @@ $pesan = '';
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['masuk'])) {
     $pesan = $parkir->tambahKendaraan($_POST['plat'], $_POST['jenis'], $_POST['jam']);
 }
+if ($_SERVER['REQUEST_METHOD'] == 'POST' &&isset($_POST['keluar'])) {
+	$pesan = $parkir->keluarKendaraan($_POST['plat'], $_POST['jam_keluar']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -54,6 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['masuk'])) {
             <th>Plat</th>
             <th>Jenis</th>
             <th>Jam Masuk</th>
+            <th>Keluar</th>
         </tr>
         <?php $no = 1; foreach ($parkir->getDaftar() as $k) { ?>
         <tr>
@@ -61,6 +65,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['masuk'])) {
             <td><?= htmlspecialchars($k->getPlat()) ?></td>
             <td><?= htmlspecialchars($k->getJenis()) ?></td>
             <td><?= $k->getJamMasuk() ?>.00</td>
+            <td>
+            	<form method="post" class="d-flex gap-2">
+            		<input type="hidden" name="plat" value="<?= htmlspecialchars($k->getPlat()) ?>">
+                    <input type="number" name="jam_keluar" class="form-control" placeholder="Jam keluar">
+                    <button type="submit" name="keluar" class="btn btn-danger">Keluar</button>
+                </form>
+            </td>
         </tr>
         <?php } ?>
     </table>
