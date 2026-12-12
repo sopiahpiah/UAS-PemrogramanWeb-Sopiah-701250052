@@ -41,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' &&isset($_POST['keluar'])) {
                 <option>Sedan</option>
                 <option>SUV</option>
                 <option>Pickup</option>
+                <option>minibus</option>
             </select>
         </div>
         <div class="col-md-3">

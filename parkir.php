@@ -48,8 +48,12 @@ class parkir
                     case 'Pickup':
                         $tarif = 5000;
                         break;
+                    case 'minibus':
+                        $tarif = 4500;
+                        break;
                     default:
                         $tarif = 3000;
+
                 }
 
                 $lama = max(1, (int) $jamKeluar - $jamMasuk);
